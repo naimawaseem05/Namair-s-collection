@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namairs Collection | Premium K-Beauty & Cosmetics</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        beauty: {
+                            pink: '#FDEBED',
+                            rose: '#F4CBC6',
+                            nude: '#F7EDE2',
+                            beige: '#F5ECE1',
+                            dark: '#4A3E3D',
+                            accent: '#D4A373'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        .product-card:hover .product-img { transform: scale(1.05); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-[#FCF8F6] text-beauty-dark font-sans antialiased selection:bg-beauty-rose">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-beauty-rose text-beauty-dark text-xs font-medium tracking-wider py-2 px-4 text-center flex flex-wrap justify-center gap-x-6 gap-y-1">
+        <span>✨ Glow Naturally — 100% Original Products</span>
+        <span class="hidden md:inline">|</span>
+        <span>📦 Cash on Delivery Available Across Pakistan</span>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-beauty-pink px-4 lg:px-8 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden text-beauty-dark text-xl p-1" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="#" class="font-serif text-2xl lg:text-3xl tracking-wide font-semibold text-beauty-dark">
+                Namairs<span class="font-light italic text-beauty-accent text-xl ml-1">Collection</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                <a href="#" class="hover:text-beauty-accent transition-colors">Home</a>
+                <a href="#makeup" class="hover:text-beauty-accent transition-colors">Makeup</a>
+                <a href="#skincare" class="hover:text-beauty-accent transition-colors">Skincare</a>
+                <a href="#bestsellers" class="hover:text-beauty-accent transition-colors">Best Sellers</a>
+                <a href="#about" class="hover:text-beauty-accent transition-colors">About</a>
+                <a href="#faq" class="hover:text-beauty-accent transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Navigation Actions (Search, Account, Cart) -->
+            <div class="flex items-center space-x-4 lg:space-x-6">
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex items-center bg-beauty-pink/50 rounded-full px-4 py-1.5 border border-beauty-pink">
+                    <input type="text" placeholder="Search glass skin secrets..." class="bg-transparent text-xs outline-none w-48 text-beauty-dark placeholder-gray-400">
+                    <i class="fa-solid fa-magnifying-glass text-xs text-beauty-dark/60 ml-2 cursor-pointer"></i>
+                </div>
+                <!-- Search Icon (Mobile) -->
+                <button class="md:hidden text-beauty-dark text-lg"><i class="fa-solid fa-magnifying-glass"></i></button>
+                
+                <!-- Account Dropdown/Button -->
+                <button onclick="toggleModal('login-modal')" class="text-beauty-dark text-lg hover:text-beauty-accent transition-colors relative group">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                
+                <!-- Wishlist Trigger -->
+                <button onclick="toggleModal('wishlist-modal')" class="text-beauty-dark text-lg hover:text-beauty-accent transition-colors relative">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="absolute -top-1.5 -right-2 bg-beauty-rose text-[10px] text-beauty-dark font-bold rounded-full w-4 h-4 flex items-center justify-center">2</span>
+                </button>
+                
+                <!-- Cart Trigger -->
+                <button onclick="toggleCart()" class="text-beauty-dark text-lg hover:text-beauty-accent transition-colors relative">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="absolute -top-1.5 -right-2 bg-beauty-dark text-[10px] text-white font-bold rounded-full w-4 h-4 flex items-center justify-center">1</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Side Navigation Drawer -->
+    <div id="mobile-menu" class="fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out lg:hidden">
+        <div class="p-6 flex flex-col h-full justify-between">
+            <div>
+                <div class="flex justify-between items-center mb-8">
+                    <span class="font-serif text-xl font-bold">Namairs</span>
+                    <button onclick="toggleMobileMenu()" class="text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <nav class="flex flex-col space-y-4 font-medium tracking-wide">
+                    <a href="#" onclick="toggleMobileMenu()" class="py-2 border-b border-beauty-pink">Home</a>
+                    <a href="#makeup" onclick="toggleMobileMenu()" class="py-2 border-b border-beauty-pink">Makeup</a>
+                    <a href="#skincare" onclick="toggleMobileMenu()" class="py-2 border-b border-beauty-pink">Skincare</a>
+                    <a href="#bestsellers" onclick="toggleMobileMenu()" class="py-2 border-b border-beauty-pink">Best Sellers</a>
+                    <a href="#about" onclick="toggleMobileMenu()" class="py-2 border-b border-beauty-pink">About Us</a>
+                    <a href="#faq" onclick="toggleMobileMenu()" class="py-2 border-b border-beauty-pink">FAQ</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-beauty-pink text-xs text-center text-gray-500">
+                ✨ Glow Naturally, Everyday.
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Banner Section -->
+    <section class="relative bg-gradient-to-r from-beauty-pink via-beauty-nude to-beauty-beige overflow-hidden min-h-[70vh] flex items-center px-4 lg:px-8 py-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left z-10">
+                <span class="inline-block bg-white/60 text-beauty-accent font-semibold tracking-widest uppercase text-xs px-4 py-1.5 rounded-full shadow-sm">Trending Beauty Essentials</span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-beauty-dark leading-tight font-normal">
+                    Reveal Your Ultimate <br><span class="italic font-bold">Natural Radiance</span>
+                </h1>
+                <p class="text-sm sm:text-base text-beauty-dark/80 max-w-md mx-auto lg:mx-0 font-light leading-relaxed">
+                    Experience lightweight, clean-girl aesthetic essentials inspired by advanced Korean skincare and modern, effortless beauty formats.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#makeup" class="bg-beauty-dark text-white text-xs font-semibold tracking-wider uppercase px-8 py-4 rounded-full shadow-md hover:bg-beauty-dark/90 transition-all transform hover:-translate-y-0.5">Shop Makeup</a>
+                    <a href="#skincare" class="bg-white border border-beauty-rose text-beauty-dark text-xs font-semibold tracking-wider uppercase px-8 py-4 rounded-full shadow-sm hover:bg-beauty-pink/30 transition-all transform hover:-translate-y-0.5">Explore Skincare</a>
+                </div>
+            </div>
+            <div class="lg:col-span-6 relative flex justify-center">
+                <!-- Decorative Shapes for Aesthetic Backdrop -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-beauty-rose/40 to-transparent rounded-full blur-3xl -z-10 transform scale-75"></div>
+                <!-- Premium High-Quality Mockup/Image Placeholder using Unsplash -->
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80" alt="Namairs Collection Clean Beauty Kit" class="w-72 sm:w-96 h-[400px] sm:h-[480px] object-cover rounded-[40px] shadow-2xl border-8 border-white transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Mini Banners / Value Props -->
+    <section class="max-w-7xl mx-auto px-4 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-beauty-pink/40 flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-beauty-pink flex items-center justify-center mb-3 text-beauty-accent"><i class="fa-solid fa-certificate"></i></div>
+            <h4 class="text-xs font-bold uppercase tracking-wider mb-1">100% Original</h4>
+            <p class="text-[11px] text-gray-500">Authentic K-beauty brands</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-beauty-pink/40 flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-beauty-nude flex items-center justify-center mb-3 text-beauty-accent"><i class="fa-solid fa-truck"></i></div>
+            <h4 class="text-xs font-bold uppercase tracking-wider mb-1">Cash On Delivery</h4>
+            <p class="text-[11px] text-gray-500">Pay straight at your doorstep</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-beauty-pink/40 flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-beauty-pink flex items-center justify-center mb-3 text-beauty-accent"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h4 class="text-xs font-bold uppercase tracking-wider mb-1">Clean Aesthetic</h4>
+            <p class="text-[11px] text-gray-500">Formulated to glow naturally</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-beauty-pink/40 flex flex-col items-center">
+            <div class="w-10 h-10 rounded-full bg-beauty-nude flex items-center justify-center mb-3 text-beauty-accent"><i class="fa-solid fa-headset"></i></div>
+            <h4 class="text-xs font-bold uppercase tracking-wider mb-1">Order Tracking</h4>
+            <p class="text-[11px] text-gray-500">Real-time status tracking updates</p>
+        </div>
+    </section>
+
+    <!-- Featured Categories Section -->
+    <section class="max-w-7xl mx-auto px-4 lg:px-8 py-12">
+        <div class="text-center mb-10">
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium tracking-wide">Curated Beauty Categories</h2>
+            <div class="w-12 h-0.5 bg-beauty-rose mx-auto mt-3"></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <a href="#makeup" class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=400&q=80" alt="Makeup" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-beauty-dark/70 via-beauty-dark/20 to-transparent flex items-end p-4">
+                    <span class="text-white text-sm font-semibold tracking-wide">Trending Makeup</span>
+                </div>
+            </a>
+            <a href="#skincare" class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                <img src="https://images.unsplash.com/photo-1608248597481-496100c80836?auto=format&fit=crop&w=400&q=80" alt="Skincare" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-beauty-dark/70 via-beauty-dark/20 to-transparent flex items-end p-4">
+                    <span class="text-white text-sm font-semibold tracking-wide">Dewy Skincare</span>
+                </div>
+            </a>
+            <a href="#bestsellers" class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=400&q=80" alt="Best Sellers" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-beauty-dark/70 via-beauty-dark/20 to-transparent flex items-end p-4">
+                    <span class="text-white text-sm font-semibold tracking-wide">Best Sellers</span>
+                </div>
+            </a>
+            <a href="#makeup" class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=400&q=80" alt="Lip Care" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-beauty-dark/70 via-beauty-dark/20 to-transparent flex items-end p-4">
+                    <span class="text-white text-sm font-semibold tracking-wide">Glass Lip Care</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section: Trending Makeup Collection -->
+    <section id="makeup" class="max-w-7xl mx-auto px-4 lg:px-8 py-12 scroll-mt-24">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <span class="text-beauty-accent text-xs font-bold uppercase tracking-wider">Flawless & Pop</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium tracking-wide mt-1">Trending Makeup Collection</h2>
+            </div>
+            <a href="#" class="text-xs font-semibold tracking-wider uppercase border-b border-beauty-dark pb-1 hover:text-beauty-accent hover:border-beauty-accent transition-all">View All</a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
+            <!-- Product 1 -->
+            <div class="product-card group bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-beauty-pink/40 flex flex-col justify-between relative transition-all duration-300 hover:shadow-xl hover:shadow-beauty-pink/50">
+                <button class="absolute top-4 right-4 z-10 text-gray-400 hover:text-red-400 transition-colors text-lg" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <div>
+                    <div class="rounded-2xl overflow-hidden bg-beauty-pink/30 aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=400&q=80" alt="Glow Lip Oil" class="product-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <span class="text-[10px] bg-beauty-pink text-beauty-accent font-bold px-2 py-0.5 rounded uppercase tracking-wider">Trending</span>
+                    <h3 class="text-xs sm:text-sm font-medium text-beauty-dark mt-2 line-clamp-1">Glow Moisturizing Lip Oil</h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Hydrated Glass Finish</p>
+                </div>
+                <div class="mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs sm:text-sm font-bold text-beauty-dark">Rs. 1,450</span>
+                        <span class="text-[10px] text-gray-400 line-through">Rs. 1,950</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="toggleCart()" class="col-span-3 bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-[11px] font-semibold tracking-wide py-2 rounded-xl transition-colors">Add to Cart</button>
+                        <button class="bg-beauty-dark text-white rounded-xl flex items-center justify-center hover:bg-beauty-dark/95 transition-colors" title="Buy Now"><i class="fa-solid fa-bolt text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card group bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-beauty-pink/40 flex flex-col justify-between relative transition-all duration-300 hover:shadow-xl hover:shadow-beauty-pink/50">
+                <button class="absolute top-4 right-4 z-10 text-gray-400 hover:text-red-400 transition-colors text-lg" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <div>
+                    <div class="rounded-2xl overflow-hidden bg-beauty-pink/30 aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80" alt="Milk Jelly Tint" class="product-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <span class="text-[10px] bg-beauty-pink text-beauty-accent font-bold px-2 py-0.5 rounded uppercase tracking-wider">K-Beauty</span>
+                    <h3 class="text-xs sm:text-sm font-medium text-beauty-dark mt-2 line-clamp-1">Soft Milk Jelly Blush Tint</h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Bouncy Cheek & Lip Stain</p>
+                </div>
+                <div class="mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs sm:text-sm font-bold text-beauty-dark">Rs. 1,200</span>
+                        <span class="text-[10px] text-gray-400 line-through">Rs. 1,600</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="toggleCart()" class="col-span-3 bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-[11px] font-semibold tracking-wide py-2 rounded-xl transition-colors">Add to Cart</button>
+                        <button class="bg-beauty-dark text-white rounded-xl flex items-center justify-center hover:bg-beauty-dark/95 transition-colors" title="Buy Now"><i class="fa-solid fa-bolt text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card group bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-beauty-pink/40 flex flex-col justify-between relative transition-all duration-300 hover:shadow-xl hover:shadow-beauty-pink/50">
+                <button class="absolute top-4 right-4 z-10 text-gray-400 hover:text-red-400 transition-colors text-lg" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <div>
+                    <div class="rounded-2xl overflow-hidden bg-beauty-pink/30 aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1625093742435-6fa192b6fb10?auto=format&fit=crop&w=400&q=80" alt="Liquid Blush" class="product-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <span class="text-[10px] bg-beauty-pink text-beauty-accent font-bold px-2 py-0.5 rounded uppercase tracking-wider">Hot Seller</span>
+                    <h3 class="text-xs sm:text-sm font-medium text-beauty-dark mt-2 line-clamp-1">Liquid Dewy Feather Blush</h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Seamless Matte Flush</p>
+                </div>
+                <div class="mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs sm:text-sm font-bold text-beauty-dark">Rs. 1,650</span>
+                        <span class="text-[10px] text-gray-400 line-through">Rs. 2,100</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="toggleCart()" class="col-span-3 bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-[11px] font-semibold tracking-wide py-2 rounded-xl transition-colors">Add to Cart</button>
+                        <button class="bg-beauty-dark text-white rounded-xl flex items-center justify-center hover:bg-beauty-dark/95 transition-colors" title="Buy Now"><i class="fa-solid fa-bolt text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card group bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-beauty-pink/40 flex flex-col justify-between relative transition-all duration-300 hover:shadow-xl hover:shadow-beauty-pink/50">
+                <button class="absolute top-4 right-4 z-10 text-gray-400 hover:text-red-400 transition-colors text-lg" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <div>
+                    <div class="rounded-2xl overflow-hidden bg-beauty-pink/30 aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1631214503951-37598db38814?auto=format&fit=crop&w=400&q=80" alt="Plumping Gloss" class="product-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <span class="text-[10px] bg-beauty-pink text-beauty-accent font-bold px-2 py-0.5 rounded uppercase tracking-wider">New</span>
+                    <h3 class="text-xs sm:text-sm font-medium text-beauty-dark mt-2 line-clamp-1">High-Shine Glass Lip Gloss</h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Non-sticky Plumping Mirror Effect</p>
+                </div>
+                <div class="mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs sm:text-sm font-bold text-beauty-dark">Rs. 990</span>
+                        <span class="text-[10px] text-gray-400 line-through">Rs. 1,400</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="toggleCart()" class="col-span-3 bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-[11px] font-semibold tracking-wide py-2 rounded-xl transition-colors">Add to Cart</button>
+                        <button class="bg-beauty-dark text-white rounded-xl flex items-center justify-center hover:bg-beauty-dark/95 transition-colors" title="Buy Now"><i class="fa-solid fa-bolt text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mid-Page Elegant Aesthetic Banner -->
+    <section class="my-10 max-w-7xl mx-auto px-4 lg:px-8">
+        <div class="bg-beauty-nude rounded-[32px] p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-beauty-rose/40 rounded-full blur-3xl -z-0"></div>
+            <div class="space-y-3 text-center md:text-left z-10">
+                <span class="text-xs uppercase tracking-widest text-beauty-accent font-bold">Glow From Within ✨</span>
+                <h3 class="font-serif text-2xl md:text-3xl text-beauty-dark font-medium">Get That Glass Skin Filter Look Naturally</h3>
+                <p class="text-xs text-beauty-dark/70 max-w-lg">Curated essentials with zero harsh chemicals. Lightweight, skin-loving solutions created for effortless beauty rituals.</p>
+            </div>
+            <a href="#skincare" class="bg-beauty-dark text-white text-xs font-semibold uppercase tracking-wider px-8 py-3.5 rounded-full whitespace-nowrap shadow-sm hover:bg-beauty-dark/90 transition-all z-10">Shop Clean Beauty</a>
+        </div>
+    </section>
+
+    <!-- Section: Dewy Skincare Products -->
+    <section id="skincare" class="max-w-7xl mx-auto px-4 lg:px-8 py-12 scroll-mt-24">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <span class="text-beauty-accent text-xs font-bold uppercase tracking-wider">Hydration Secrets</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium tracking-wide mt-1">Premium Skincare Essentials</h2>
+            </div>
+            <a href="#" class="text-xs font-semibold tracking-wider uppercase border-b border-beauty-dark pb-1 hover:text-beauty-accent hover:border-beauty-accent transition-all">View All</a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
+            <!-- Skincare Product 1 -->
+            <div class="product-card group bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-beauty-pink/40 flex flex-col justify-between relative transition-all duration-300 hover:shadow-xl hover:shadow-beauty-pink/50">
+                <button class="absolute top-4 right-4 z-10 text-gray-400 hover:text-red-400 transition-colors text-lg" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <div>
+                    <div class="rounded-2xl overflow-hidden bg-beauty-nude/30 aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=400&q=80" alt="Sheet masks" class="product-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <span class="text-[10px] bg-beauty-nude text-beauty-accent font-bold px-2 py-0.5 rounded uppercase tracking-wider">Pack of 5</span>
+                    <h3 class="text-xs sm:text-sm font-medium text-beauty-dark mt-2 line-clamp-1">Hyaluronic Hydrating Sheet Masks</h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Instant Radiance Boost</p>
+                </div>
+                <div class="mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs sm:text-sm font-bold text-beauty-dark">Rs. 850</span>
+                        <span class="text-[10px] text-gray-400 line-through">Rs. 1,200</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="toggleCart()" class="col-span-3 bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-[11px] font-semibold tracking-wide py-2 rounded-xl transition-colors">Add to Cart</button>
+                        <button class="bg-beauty-dark text-white rounded-xl flex items-center justify-center hover:bg-beauty-dark/95 transition-colors"><i class="fa-solid fa-bolt text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skincare Product 2 -->
+            <div class="product-card group bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-beauty-pink/40 flex flex-col justify-between relative transition-all duration-300 hover:shadow-xl hover:shadow-beauty-pink/50">
+                <button class="absolute top-4 right-4 z-10 text-gray-400 hover:text-red-400 transition-colors text-lg" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <div>
+                    <div class="rounded-2xl overflow-hidden bg-beauty-nude/30 aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=400&q=80" alt="Night Cream" class="product-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <span class="text-[10px] bg-beauty-nude text-beauty-accent font-bold px-2 py-0.5 rounded uppercase tracking-wider">Overnight</span>
+                    <h3 class="text-xs sm:text-sm font-medium text-beauty-dark mt-2 line-clamp-1">Ceramide Barrier Repair Night Cream</h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Wake up Rejuvenated</p>
+                </div>
+                <div class="mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs sm:text-sm font-bold text-beauty-dark">Rs. 2,200</span>
+                        <span class="text-[10px] text-gray-400 line-through">Rs. 2,800</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="toggleCart()" class="col-span-3 bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-[11px] font-semibold tracking-wide py-2 rounded-xl transition-colors">Add to Cart</button>
+                        <button class="bg-beauty-dark text-white rounded-xl flex items-center justify-center hover:bg-beauty-dark/95 transition-colors"><i class="fa-solid fa-bolt text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other items (Lip liners, Mascara, Peel-off nail paint) styled to scale the catalog -->
+            <!-- Skincare Product 3 (Lip Liner Pack) -->
+            <div class="product-card group bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-beauty-pink/40 flex flex-col justify-between relative transition-all duration-300 hover:shadow-xl hover:shadow-beauty-pink/50">
+                <button class="absolute top-4 right-4 z-10 text-gray-400 hover:text-red-400 transition-colors text-lg" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <div>
+                    <div class="rounded-2xl overflow-hidden bg-beauty-nude/30 aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1597223557154-721c1cecc4b0?auto=format&fit=crop&w=400&q=80" alt="Lip Liners" class="product-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <span class="text-[10px] bg-beauty-pink text-beauty-accent font-bold px-2 py-0.5 rounded uppercase tracking-wider">Velvet</span>
+                    <h3 class="text-xs sm:text-sm font-medium text-beauty-dark mt-2 line-clamp-1">Velvet Contour Glide Lip Liners</h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Ultra-longwear Precision</p>
+                </div>
+                <div class="mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs sm:text-sm font-bold text-beauty-dark">Rs. 650</span>
+                        <span class="text-[10px] text-gray-400 line-through">Rs. 950</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="toggleCart()" class="col-span-3 bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-[11px] font-semibold tracking-wide py-2 rounded-xl transition-colors">Add to Cart</button>
+                        <button class="bg-beauty-dark text-white rounded-xl flex items-center justify-center hover:bg-beauty-dark/95 transition-colors"><i class="fa-solid fa-bolt text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skincare Product 4 (Mascara/Nailpaint placeholder) -->
+            <div class="product-card group bg-white rounded-3xl p-3 sm:p-4 shadow-sm border border-beauty-pink/40 flex flex-col justify-between relative transition-all duration-300 hover:shadow-xl hover:shadow-beauty-pink/50">
+                <button class="absolute top-4 right-4 z-10 text-gray-400 hover:text-red-400 transition-colors text-lg" aria-label="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                <div>
+                    <div class="rounded-2xl overflow-hidden bg-beauty-nude/30 aspect-square mb-4">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df490651e194?auto=format&fit=crop&w=400&q=80" alt="Peel off paints" class="product-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <span class="text-[10px] bg-beauty-pink text-beauty-accent font-bold px-2 py-0.5 rounded uppercase tracking-wider">Water-based</span>
+                    <h3 class="text-xs sm:text-sm font-medium text-beauty-dark mt-2 line-clamp-1">Pastel Nude Peel-Off Nail Paints</h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Odorless & Easy Strip Away</p>
+                </div>
+                <div class="mt-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs sm:text-sm font-bold text-beauty-dark">Rs. 790</span>
+                        <span class="text-[10px] text-gray-400 line-through">Rs. 1,100</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="toggleCart()" class="col-span-3 bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-[11px] font-semibold tracking-wide py-2 rounded-xl transition-colors">Add to Cart</button>
+                        <button class="bg-beauty-dark text-white rounded-xl flex items-center justify-center hover:bg-beauty-dark/95 transition-colors"><i class="fa-solid fa-bolt text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Best Sellers (Horizontal Swipeable Row for Mobile) -->
+    <section id="bestsellers" class="bg-beauty-nude/30 py-14 border-y border-beauty-pink/40 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-beauty-accent text-xs font-bold uppercase tracking-widest">Community Cult Favorites</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-beauty-dark mt-1">Our Premium Best Sellers</h2>
+                <div class="w-12 h-0.5 bg-beauty-rose mx-auto mt-3"></div>
+            </div>
+
+            <!-- Swipeable Container -->
+            <div class="flex overflow-x-auto gap-6 pb-6 no-scrollbar snap-x snap-mandatory">
+                <!-- Best Seller 1 -->
+                <div class="snap-start shrink-0 w-64 bg-white rounded-3xl p-4 shadow-sm border border-beauty-pink/30 flex flex-col justify-between">
+                    <div>
+                        <div class="rounded-2xl overflow-hidden bg-beauty-pink/30 aspect-square mb-4 relative">
+                            <span class="absolute top-2 left-2 bg-beauty-dark text-white text-[9px] font-bold px-2 py-0.5 rounded-full z-10">🥇 #1 Best Seller</span>
+                            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-sm font-medium text-beauty-dark line-clamp-1">Glow Moisturizing Lip Oil</h3>
+                        <p class="text-xs text-beauty-accent mt-1"><i class="fa-solid fa-star text-[10px]"></i> 4.9 <span class="text-gray-400 text-[10px]">(184 reviews)</span></p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="text-sm font-bold text-beauty-dark">Rs. 1,450</span>
+                        <button onclick="toggleCart()" class="bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-xs font-semibold px-4 py-2 rounded-xl transition-colors">Add</button>
+                    </div>
+                </div>
+
+                <!-- Best Seller 2 -->
+                <div class="snap-start shrink-0 w-64 bg-white rounded-3xl p-4 shadow-sm border border-beauty-pink/30 flex flex-col justify-between">
+                    <div>
+                        <div class="rounded-2xl overflow-hidden bg-beauty-pink/30 aspect-square mb-4 relative">
+                            <span class="absolute top-2 left-2 bg-beauty-dark text-white text-[9px] font-bold px-2 py-0.5 rounded-full z-10">🔥 Top Rated</span>
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-sm font-medium text-beauty-dark line-clamp-1">Soft Milk Jelly Blush Tint</h3>
+                        <p class="text-xs text-beauty-accent mt-1"><i class="fa-solid fa-star text-[10px]"></i> 4.8 <span class="text-gray-400 text-[10px]">(142 reviews)</span></p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="text-sm font-bold text-beauty-dark">Rs. 1,200</span>
+                        <button onclick="toggleCart()" class="bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-xs font-semibold px-4 py-2 rounded-xl transition-colors">Add</button>
+                    </div>
+                </div>
+
+                <!-- Best Seller 3 -->
+                <div class="snap-start shrink-0 w-64 bg-white rounded-3xl p-4 shadow-sm border border-beauty-pink/30 flex flex-col justify-between">
+                    <div>
+                        <div class="rounded-2xl overflow-hidden bg-beauty-pink/30 aspect-square mb-4 relative">
+                            <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-sm font-medium text-beauty-dark line-clamp-1">Ceramide Barrier Night Cream</h3>
+                        <p class="text-xs text-beauty-accent mt-1"><i class="fa-solid fa-star text-[10px]"></i> 5.0 <span class="text-gray-400 text-[10px]">(96 reviews)</span></p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="text-sm font-bold text-beauty-dark">Rs. 2,200</span>
+                        <button onclick="toggleCart()" class="bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-xs font-semibold px-4 py-2 rounded-xl transition-colors">Add</button>
+                    </div>
+                </div>
+
+                <!-- Best Seller 4 -->
+                <div class="snap-start shrink-0 w-64 bg-white rounded-3xl p-4 shadow-sm border border-beauty-pink/30 flex flex-col justify-between">
+                    <div>
+                        <div class="rounded-2xl overflow-hidden bg-beauty-pink/30 aspect-square mb-4 relative">
+                            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=400&q=80" alt="Product" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-sm font-medium text-beauty-dark line-clamp-1">Volume Definition Lift Mascara</h3>
+                        <p class="text-xs text-beauty-accent mt-1"><i class="fa-solid fa-star text-[10px]"></i> 4.7 <span class="text-gray-400 text-[10px]">(113 reviews)</span></p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="text-sm font-bold text-beauty-dark">Rs. 1,150</span>
+                        <button onclick="toggleCart()" class="bg-beauty-pink hover:bg-beauty-rose text-beauty-dark text-xs font-semibold px-4 py-2 rounded-xl transition-colors">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Real Customer Reviews -->
+    <section class="max-w-7xl mx-auto px-4 lg:px-8 py-14">
+        <div class="text-center mb-10">
+            <span class="text-beauty-accent text-xs font-bold uppercase tracking-widest">Loved by Glow Getters</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium tracking-wide mt-1">What Our Community Says</h2>
+            <div class="w-12 h-0.5 bg-beauty-rose mx-auto mt-3"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-beauty-pink/50 shadow-sm relative">
+                <div class="text-beauty-accent mb-3 text-xs flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="text-xs text-beauty-dark/80 italic leading-relaxed">"The Milk Jelly Tint gives such an effortless flushed skin look! It literally feels like nothing on my skin and stays pink all day long. Ordering another shade today!"</p>
+                <div class="mt-4 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-beauty-rose flex items-center justify-center font-bold text-[11px]">A.R</div>
+                    <div>
+                        <h4 class="text-xs font-bold">Ayesha R.</h4>
+                        <span class="text-[10px] text-emerald-600 font-medium"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-beauty-pink/50 shadow-sm relative">
+                <div class="text-beauty-accent mb-3 text-xs flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="text-xs text-beauty-dark/80 italic leading-relaxed">"I have incredibly dry skin and the Lip Oil is a lifesaver. Doesn't leave a sticky film and looks super shiny like glass. 100% original formulation."</p>
+                <div class="mt-4 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-beauty-nude flex items-center justify-center font-bold text-[11px]">M.K</div>
+                    <div>
+                        <h4 class="text-xs font-bold">Mahnoor K.</h4>
+                        <span class="text-[10px] text-emerald-600 font-medium"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-beauty-pink/50 shadow-sm relative">
+                <div class="text-beauty-accent mb-3 text-xs flex gap-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p class="text-xs text-beauty-dark/80 italic leading-relaxed">"The delivery was incredibly quick across Lahore. The Cash On Delivery process went perfectly smooth. Package came wrapped in beautiful soft aesthetic paper."</p>
+                <div class="mt-4 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-beauty-pink flex items-center justify-center font-bold text-[11px]">Z.A</div>
+                    <div>
+                        <h4 class="text-xs font-bold">Zainab A.</h4>
+                        <span class="text-[10px] text-emerald-600 font-medium"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Order Tracking (Interactive Widget Simulation) -->
+    <section class="max-w-md mx-auto px-4 py-8 mb-10">
+        <div class="bg-white rounded-3xl p-6 border border-beauty-pink shadow-md text-center">
+            <div class="w-10 h-10 rounded-full bg-beauty-pink text-beauty-accent flex items-center justify-center mx-auto mb-3"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h3 class="text-sm font-bold uppercase tracking-wider mb-1">Track Your Order</h3>
+            <p class="text-xs text-gray-500 mb-4">Enter your Order ID to get modern real-time shipping updates.</p>
+            <div class="flex gap-2">
+                <input type="text" placeholder="e.g. #NM-9821" class="border border-beauty-pink bg-beauty-pink/20 rounded-xl px-4 py-2 text-xs outline-none w-full text-center">
+                <button onclick="alert('Tracking system initializing: Your package is packed and processed!')" class="bg-beauty-dark text-white text-xs font-bold px-5 py-2 rounded-xl hover:bg-beauty-dark/90 transition-colors">Track</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: About Us & Contact -->
+    <section id="about" class="bg-white border-t border-beauty-pink/60 py-16 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-4">
+                <span class="text-beauty-accent text-xs font-bold uppercase tracking-widest">Our Philosophy</span>
+                <h2 class="font-serif text-3xl font-medium text-beauty-dark">About Namairs Collection</h2>
+                <p class="text-xs sm:text-sm text-beauty-dark/80 leading-relaxed font-light">
+                    Founded with a passion for clean beauty and the highly coveted Korean glass skin look, Namairs Collection delivers premium, minimalist cosmetics directly to beauty enthusiasts across Pakistan.
+                </p>
+                <p class="text-xs sm:text-sm text-beauty-dark/80 leading-relaxed font-light">
+                    Every product in our catalog—from ultra-glossy plumping lip oils to lightweight night creams—is curated for young women looking to express their true essence without masking their natural tone. We guarantee 100% genuine formulation transparency and top-tier customer service.
+                </p>
+                <!-- Social Media Badges -->
+                <div class="pt-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider mb-3">Join Our Beautiful Community</h4>
+                    <div class="flex space-x-3 text-lg">
+                        <a href="#" class="w-9 h-9 rounded-full bg-beauty-pink text-beauty-dark flex items-center justify-center hover:bg-beauty-rose transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-beauty-pink text-beauty-dark flex items-center justify-center hover:bg-beauty-rose transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-beauty-pink text-beauty-dark flex items-center justify-center hover:bg-beauty-rose transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-beauty-pink text-beauty-dark flex items-center justify-center hover:bg-beauty-rose transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Box Inside Grid -->
+            <div class="bg-[#FCF8F6] rounded-3xl p-6 sm:p-8 border border-beauty-pink">
+                <h3 class="font-serif text-xl font-medium mb-4">Have Questions? Reach Out</h3>
+                <form onsubmit="event.preventDefault(); alert('Thank you! Your beauty inquiry has been logged successfully.')" class="space-y-4 text-xs">
+                    <div>
+                        <label class="block font-medium text-gray-600 mb-1">Your Full Name</label>
+                        <input type="text" required class="w-full p-3 rounded-xl bg-white border border-beauty-pink outline-none focus:border-beauty-accent">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-600 mb-1">Email / Phone Number</label>
+                        <input type="text" required class="w-full p-3 rounded-xl bg-white border border-beauty-pink outline-none focus:border-beauty-accent">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-600 mb-1">Your Message</label>
+                        <textarea rows="3" required class="w-full p-3 rounded-xl bg-white border border-beauty-pink outline-none focus:border-beauty-accent placeholder-gray-300" placeholder="Ask about product stock availability, delivery timelines..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-beauty-dark text-white font-semibold uppercase tracking-wider py-3.5 rounded-xl hover:bg-beauty-dark/95 transition-all">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: FAQ Accordion -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 py-16 scroll-mt-24">
+        <div class="text-center mb-8">
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium">Frequently Asked Questions</h2>
+            <div class="w-12 h-0.5 bg-beauty-rose mx-auto mt-3"></div>
+        </div>
+
+        <div class="space-y-4">
+            <!-- FAQ Item 1 -->
+            <div class="bg-white border border-beauty-pink/60 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-medium text-xs sm:text-sm flex justify-between items-center text-beauty-dark">
+                    <span>Are your cosmetic products 100% original and authentic?</span>
+                    <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                </button>
+                <div class="hidden p-5 pt-0 text-xs text-gray-500 leading-relaxed border-t border-beauty-pink/20">
+                    Yes, absolutely. At Namairs Collection, all cosmetics, lip oils, and skincare masks are authentic and direct formulations. We never compromise on clean, safe ingredients.
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="bg-white border border-beauty-pink/60 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-medium text-xs sm:text-sm flex justify-between items-center text-beauty-dark">
+                    <span>How long does delivery take for Cash on Delivery (COD)?</span>
+                    <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                </button>
+                <div class="hidden p-5 pt-0 text-xs text-gray-500 leading-relaxed border-t border-beauty-pink/20">
+                    Standard shipping via our courier partners takes 2–4 business days nationwide. You can easily track your order using the live track bar on our website.
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="bg-white border border-beauty-pink/60 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full p-5 text-left font-medium text-xs sm:text-sm flex justify-between items-center text-beauty-dark">
+                    <span>Can I return a product if it arrives damaged?</span>
+                    <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                </button>
+                <div class="hidden p-5 pt-0 text-xs text-gray-500 leading-relaxed border-t border-beauty-pink/20">
+                    We offer a hassle-free 7-day checking claim policy for any items showing transit faults or shipping damage. Contact us via WhatsApp with photos for immediate resolution.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Links & Fine Print -->
+    <footer class="bg-beauty-dark text-white pt-12 pb-6 px-4 lg:px-8 border-t border-beauty-dark">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 text-xs">
+            <div class="space-y-3">
+                <h3 class="font-serif text-xl tracking-wide font-semibold text-white">Namairs<span class="font-light italic text-beauty-rose text-base ml-1">Collection</span></h3>
+                <p class="text-gray-400 font-light leading-relaxed">Your premium online sanctuary for minimalist K-beauty inspired luxury makeup.</p>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-beauty-rose mb-3">Shop Categories</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#makeup" class="hover:text-white transition-colors">Lip Oils & Liners</a></li>
+                    <li><a href="#makeup" class="hover:text-white transition-colors">Milk Jelly Tints</a></li>
+                    <li><a href="#skincare" class="hover:text-white transition-colors">Sheet Masks</a></li>
+                    <li><a href="#skincare" class="hover:text-white transition-colors">Night Creams & Barriers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-beauty-rose mb-3">Customer Care</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#faq" class="hover:text-white transition-colors">FAQs</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Shipping & Returns</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Track Order Status</a></li>
+                    <li><a href="#about" class="hover:text-white transition-colors">Contact Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-beauty-rose mb-3">Keep In Touch</h4>
+                <p class="text-gray-400 mb-3 font-light">Subscribe to get secret codes, discount drops, and aesthetic beauty hacks.</p>
+                <div class="flex rounded-xl overflow-hidden bg-white/10 p-1 border border-white/10">
+                    <input type="email" placeholder="Your email..." class="bg-transparent px-3 py-1.5 outline-none text-xs w-full text-white placeholder-gray-500">
+                    <button class="bg-white text-beauty-dark font-bold text-[10px] px-3 uppercase tracking-wider rounded-lg">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-gray-400">
+            <p>&copy; 2026 Namairs Collection. All Rights Reserved.</p>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-white">Privacy Policy</a>
+                <a href="#" class="hover:text-white">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SIDE SLIDEOUT CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out hidden">
+        <div class="p-6 flex flex-col h-full justify-between">
+            <div>
+                <div class="flex justify-between items-center pb-4 border-b border-beauty-pink">
+                    <span class="font-serif text-lg font-bold text-beauty-dark"><i class="fa-solid fa-bag-shopping mr-2"></i>Your Glam Bag</span>
+                    <button onclick="toggleCart()" class="text-xl text-beauty-dark"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <!-- Cart Item Mock -->
+                <div class="flex items-center gap-4 py-4 border-b border-beauty-pink/50">
+                    <div class="w-16 h-16 rounded-xl bg-beauty-pink overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 text-xs">
+                        <h4 class="font-semibold text-beauty-dark line-clamp-1">Glow Moisturizing Lip Oil</h4>
+                        <p class="text-gray-400 mt-0.5">Shade: Glass Pink</p>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="font-bold">Rs. 1,450</span>
+                            <div class="flex items-center space-x-2 border border-beauty-pink rounded-lg px-2 py-0.5">
+                                <button class="text-gray-400">-</button>
+                                <span class="font-bold">1</span>
+                                <button class="text-gray-400">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Subtotal Footer area inside cart -->
+            <div class="pt-4 border-t border-beauty-pink text-xs space-y-3">
+                <div class="flex justify-between font-medium">
+                    <span class="text-gray-500">Subtotal:</span>
+                    <span class="font-bold text-base text-beauty-dark">Rs. 1,450</span>
+                </div>
+                <p class="text-[10px] text-gray-400 text-center">🎉 Delivery calculated during secure checkout step.</p>
+                <button onclick="alert('Checkout integration simulated. Proceeding via Secure COD Gateway!')" class="w-full bg-beauty-dark text-white font-semibold uppercase tracking-wider py-4 rounded-xl hover:bg-beauty-dark/95 transition-all text-center block">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POPUPS: ACCOUNT / AUTH (Simulated) -->
+    <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-beauty-dark/40 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 relative border border-beauty-pink shadow-xl">
+            <button onclick="toggleModal('login-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-beauty-dark"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="font-serif text-xl font-medium text-beauty-dark text-center mb-4">Welcome to Namairs</h3>
+            <form onsubmit="event.preventDefault(); toggleModal('login-modal'); alert('Access Granted: Logged in successfully.')" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-medium text-gray-600 mb-1">Email Address</label>
+                    <input type="email" required placeholder="you@example.com" class="w-full p-3 rounded-xl bg-beauty-pink/20 border border-beauty-pink outline-none">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-600 mb-1">Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full p-3 rounded-xl bg-beauty-pink/20 border border-beauty-pink outline-none">
+                </div>
+                <button type="submit" class="w-full bg-beauty-dark text-white font-semibold uppercase tracking-wider py-3.5 rounded-xl">Sign In</button>
+                <p class="text-center text-[11px] text-gray-400 mt-2">New to Namairs Collection? <span class="text-beauty-accent cursor-pointer hover:underline font-bold">Create account</span></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL POPUPS: WISHLIST (Simulated) -->
+    <div id="wishlist-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-beauty-dark/40 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 relative border border-beauty-pink shadow-xl">
+            <button onclick="toggleModal('wishlist-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-beauty-dark"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="font-serif text-lg font-medium text-beauty-dark mb-4"><i class="fa-regular fa-heart mr-2 text-beauty-accent"></i>My Saved Wishlist</h3>
+            <div class="space-y-3 text-xs max-h-60 overflow-y-auto pr-1">
+                <div class="flex items-center justify-between border-b border-beauty-pink/40 pb-2">
+                    <span class="font-medium">Soft Milk Jelly Blush Tint</span>
+                    <button onclick="toggleCart(); toggleModal('wishlist-modal')" class="text-[10px] bg-beauty-pink text-beauty-dark px-2 py-1 rounded-lg font-bold">Move to Cart</button>
+                </div>
+                <div class="flex items-center justify-between border-b border-beauty-pink/40 pb-2">
+                    <span class="font-medium">High-Shine Glass Lip Gloss</span>
+                    <button onclick="toggleCart(); toggleModal('wishlist-modal')" class="text-[10px] bg-beauty-pink text-beauty-dark px-2 py-1 rounded-lg font-bold">Move to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC (Interactive features toggles) -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('-translate-x-full')) {
+                menu.classList.remove('-translate-x-full');
+            } else {
+                menu.classList.add('-translate-x-full');
+            }
+        }
+
+        function toggleCart() {
+            const cart = document.getElementById('cart-drawer');
+            if (cart.classList.contains('hidden')) {
+                cart.classList.remove('hidden');
+                setTimeout(() => cart.classList.remove('translate-x-full'), 10);
+            } else {
+                cart.classList.add('translate-x-full');
+                setTimeout(() => cart.classList.add('hidden'), 300);
+            }
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if(modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function toggleFaq(buttonElement) {
+            const descriptionPanel = buttonElement.nextElementSibling;
+            const icon = buttonElement.querySelector('i');
+            
+            if (descriptionPanel.classList.contains('hidden')) {
+                descriptionPanel.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                descriptionPanel.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+    </script>
+</body>
+</html>
